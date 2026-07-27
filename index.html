@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VELOCITY - Premium Automotive Marketplace & Virtual Showroom</title>
+    <meta name="description" content="Discover, customize, and test drive next-gen supercars and luxury electric vehicles in our interactive metaverse showroom.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Ambient Glow / Cyberpunk Light Trails -->
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+    <div class="ambient-glow glow-3"></div>
+    <div class="grid-overlay"></div>
+
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        <div class="container announcement-content">
+            <span class="badge badge-accent">⚡ LIMITED OFFER</span>
+            <span>Zero-deposit summer bookings are open. Get 15% off using code <strong>DRIVE15</strong></span>
+            <a href="#fleet" class="announcement-link">Browse Fleet <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="site-header" id="header">
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <div class="logo-icon"><i class="fa-solid fa-gauge-high"></i></div>
+                <span class="logo-text">VELOCITY<span class="logo-highlight">.</span></span>
+            </a>
+
+            <nav class="main-nav" id="mainNav">
+                <a href="#hero" class="nav-link active">Home</a>
+                <a href="#fleet" class="nav-link">Explore Fleet</a>
+                <a href="#customizer" class="nav-link">Customizer</a>
+                <a href="#simulator" class="nav-link">Simulator</a>
+                <a href="#app" class="nav-link">Mobile App</a>
+                <a href="#pricing" class="nav-link">Pricing</a>
+                <a href="#faq" class="nav-link">FAQ</a>
+            </nav>
+
+            <div class="header-actions">
+                <button class="search-trigger-btn" id="openSearchBtn" aria-label="Search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+                
+                <button class="cart-btn" id="cartBtn" aria-label="Booking Drawer">
+                    <i class="fa-solid fa-key"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+
+                <a href="#fleet" class="btn btn-primary btn-glow nav-cta">Book A Drive</a>
+
+                <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="hero">
+        <div class="container">
+            <div class="hero-wrapper">
+                <div class="hero-badge">
+                    <i class="fa-solid fa-sparkles"></i> Next-Gen Automotive Marketplace
+                </div>
+                
+                <h1 class="hero-title">
+                    Experience The Next Era Of <span class="gradient-text">Performance</span>
+                </h1>
+                
+                <p class="hero-subtitle">
+                    Discover, customize, and drive virtual supercars. Unlock instant bookings for the world's most premium electric models and high-performance combustion drivetrains.
+                </p>
+
+                <!-- Search & Filters Panel -->
+                <div class="search-panel glass-panel">
+                    <div class="filter-group">
+                        <label for="filterBrand"><i class="fa-solid fa-car"></i> Brand</label>
+                        <select id="filterBrand">
+                            <option value="all">All Brands</option>
+                            <option value="porsche">Porsche</option>
+                            <option value="tesla">Tesla</option>
+                            <option value="audi">Audi</option>
+                            <option value="nissan">Nissan</option>
+                            <option value="bmw">BMW</option>
+                        </select>
+                    </div>
+                    <div class="filter-divider"></div>
+                    <div class="filter-group">
+                        <label for="filterPrice"><i class="fa-solid fa-dollar-sign"></i> Budget</label>
+                        <select id="filterPrice">
+                            <option value="all">Any Price</option>
+                            <option value="low">Under $200 / day</option>
+                            <option value="medium">$200 - $350 / day</option>
+                            <option value="high">Over $350 / day</option>
+                        </select>
+                    </div>
+                    <div class="filter-divider"></div>
+                    <div class="filter-group">
+                        <label for="filterType"><i class="fa-solid fa-sliders"></i> Drivetrain</label>
+                        <select id="filterType">
+                            <option value="all">All Systems</option>
+                            <option value="Electric">Electric (EV)</option>
+                            <option value="Gasoline">Twin-Turbo Gas</option>
+                            <option value="Hybrid">Hybrid Performance</option>
+                        </select>
+                    </div>
+                    <div class="filter-divider"></div>
+                    <div class="filter-group">
+                        <label for="filterLocation"><i class="fa-solid fa-location-dot"></i> Hub</label>
+                        <select id="filterLocation">
+                            <option value="all">All Hubs</option>
+                            <option value="Los Angeles">Los Angeles</option>
+                            <option value="Miami">Miami</option>
+                            <option value="New York">New York</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary search-btn" id="heroSearchBtn">
+                        <i class="fa-solid fa-magnifying-glass"></i> Find Car
+                    </button>
+                </div>
+
+                <div class="hero-buttons">
+                    <a href="#fleet" class="btn btn-primary btn-lg btn-glow">
+                        <i class="fa-solid fa-flag-checkered"></i> Explore Fleet
+                    </a>
+                    <a href="#simulator" class="btn btn-secondary btn-lg">
+                        <i class="fa-solid fa-gamepad"></i> Virtual Test Drive
+                    </a>
+                </div>
+
+                <!-- Showcase Highlights -->
+                <div class="highlight-cards">
+                    <div class="highlight-card glass-panel">
+                        <div class="card-icon red-glow"><i class="fa-solid fa-circle-nodes"></i></div>
+                        <h3>Instant Valuation</h3>
+                        <p>Fully automated smart contracts verify custom terms, insurance protocols, and rates in seconds.</p>
+                    </div>
+                    <div class="highlight-card glass-panel">
+                        <div class="card-icon cyan-glow"><i class="fa-solid fa-cubes"></i></div>
+                        <h3>3D Paint Customizer</h3>
+                        <p>Tailor paint pigments, carbon compound rims, calipers, and underglow inside the Metaverse Showroom.</p>
+                    </div>
+                    <div class="highlight-card glass-panel">
+                        <div class="card-icon purple-glow"><i class="fa-solid fa-truck-ramp-box"></i></div>
+                        <h3>Premium Delivery</h3>
+                        <p>Track your rented vehicle on a real-time localized dashboard map. Delivered directly to your door.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brands Strip -->
+    <section class="brands-section">
+        <div class="container">
+            <p class="brands-title">AUTHORIZED FLEET DRIVETRAINS & STRATEGIC PARTNERS</p>
+            <div class="brands-grid">
+                <div class="brand-item"><i class="fa-solid fa-bolt"></i> TESLA EV</div>
+                <div class="brand-item"><i class="fa-solid fa-ring"></i> AUDI SPORT</div>
+                <div class="brand-item"><i class="fa-solid fa-crown"></i> PORSCHE GT</div>
+                <div class="brand-item"><i class="fa-solid fa-cube"></i> BMW M-POWER</div>
+                <div class="brand-item"><i class="fa-solid fa-compass-drafting"></i> NISSAN NISMO</div>
+                <div class="brand-item"><i class="fa-solid fa-gears"></i> MERCEDES AMG</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fleet / Catalog Section -->
+    <section class="fleet-section" id="fleet">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag"><i class="fa-solid fa-car-side"></i> VELOCITY HANGAR</div>
+                <h2 class="section-title">Explore The <span class="gradient-text">Active Fleet</span></h2>
+                <p class="section-desc">Rent by the day, reserve for a week, or order customized delivery to your driveway.</p>
+            </div>
+
+            <!-- Controls: Category Filters & Search -->
+            <div class="products-controls">
+                <div class="category-tabs" id="categoryTabs">
+                    <button class="tab-btn active" data-category="all">All Models</button>
+                    <button class="tab-btn" data-category="sports">Supercars</button>
+                    <button class="tab-btn" data-category="electric">Electric (EV)</button>
+                    <button class="tab-btn" data-category="suv">Premium SUV</button>
+                    <button class="tab-btn" data-category="sedan">Hyper Sedans</button>
+                </div>
+
+                <div class="search-sort-box">
+                    <div class="search-input-wrapper">
+                        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                        <input type="text" id="searchInput" placeholder="Search by brand, drive model..." aria-label="Search fleet">
+                        <button class="clear-search-btn" id="clearSearchBtn" hidden><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                    
+                    <select id="sortSelect" class="sort-select" aria-label="Sort models">
+                        <option value="popular">Most Popular</option>
+                        <option value="speed">Top Speed</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Fleet Grid -->
+            <div class="fleet-grid" id="productsGrid">
+                <!-- Dynamically populated via app.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Showroom Color/Rim Configurator -->
+    <section class="customizer-section" id="customizer">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag"><i class="fa-solid fa-paint-brush"></i> THE METAVERSE SHOWROOM</div>
+                <h2 class="section-title">Configure Your <span class="gradient-text">Dream Ride</span></h2>
+                <p class="section-desc">Personalize aesthetic specifications and preview dynamic technical updates in real-time.</p>
+            </div>
+
+            <div class="customizer-box glass-panel">
+                <!-- Left: Showroom Preview Screen -->
+                <div class="showroom-preview">
+                    <!-- Underglow layer -->
+                    <div class="underglow-effect" id="underglowGlow"></div>
+                    
+                    <!-- SVG Supercar Side Profile -->
+                    <svg class="showroom-car-svg" viewBox="0 0 1000 400" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Neon backdrop lines -->
+                        <g opacity="0.1">
+                            <line x1="50" y1="300" x2="950" y2="300" stroke="#ffffff" stroke-width="2" stroke-dasharray="10 10" />
+                            <line x1="50" y1="320" x2="950" y2="320" stroke="#ffffff" stroke-width="2" />
+                        </g>
+                        
+                        <!-- Car Body shadow -->
+                        <path d="M120,290 Q100,270 120,230 Q160,200 240,160 Q340,105 480,105 Q660,105 780,140 Q840,160 880,195 Q910,215 905,245 Q900,275 880,290 Z" fill="#000" opacity="0.4" filter="blur(15px)" />
+                        
+                        <!-- Main Car Shell / Paint Color Area -->
+                        <path id="svgCarPaint" d="M120,280 Q98,255 110,215 Q135,185 220,150 Q315,110 460,110 Q660,110 780,145 Q840,165 880,200 Q910,220 905,250 Q900,280 870,280 Q845,280 835,270 Q820,250 785,250 Q750,250 735,270 Q725,280 435,280 Q425,270 400,250 Q370,250 355,270 Q345,280 120,280 Z" fill="#ff2d55" transition="fill 0.4s ease" />
+                        
+                        <!-- Roof/Windows (Glass Cabin) -->
+                        <path d="M295,148 Q395,115 480,115 Q615,115 690,148 Q715,160 725,180 Q620,180 500,180 Q350,180 290,172 Q285,160 295,148 Z" fill="#131722" stroke="#252a37" stroke-width="3" />
+                        <path d="M320,152 Q395,123 475,123 Q510,123 520,140 L520,170 Q450,170 320,170 Z" fill="#1e2230" opacity="0.6" />
+                        <path d="M535,123 Q595,123 665,148 Q680,155 685,170 Q600,170 535,170 Z" fill="#1e2230" opacity="0.6" />
+                        
+                        <!-- Headlight & Tail Light -->
+                        <path d="M890,210 L905,215 L895,225 Z" fill="#00f2fe" filter="drop-shadow(0 0 8px #00f2fe)" id="svgHeadlight" />
+                        <path d="M110,218 L115,225 L108,230 Z" fill="#ff2d55" filter="drop-shadow(0 0 8px #ff2d55)" />
+
+                        <!-- Wheel Arches (Fenders) -->
+                        <path d="M725,280 Q730,240 760,240 Q790,240 795,280 Z" fill="#08090d" />
+                        <path d="M345,280 Q350,240 380,240 Q410,240 415,280 Z" fill="#08090d" />
+
+                        <!-- Rear Wheel Rim Outer -->
+                        <circle cx="760" cy="280" r="42" fill="#131722" stroke="#2a3045" stroke-width="4" />
+                        <!-- Rims Group - Modifiable by JS -->
+                        <g id="svgRearRim" stroke="#94a3b8" stroke-width="4">
+                            <!-- Spokes (Sport mode default) -->
+                            <line x1="760" y1="238" x2="760" y2="322" />
+                            <line x1="718" y1="280" x2="802" y2="280" />
+                            <line x1="730" y1="250" x2="790" y2="310" />
+                            <line x1="730" y1="310" x2="790" y2="250" />
+                            <!-- Wheel Center Cap -->
+                            <circle cx="760" cy="280" r="10" fill="#0a0c10" stroke="#94a3b8" stroke-width="2" />
+                            <!-- Brembo Brake Caliper -->
+                            <path d="M728,260 Q738,248 752,254" stroke="#ff2d55" stroke-width="6" fill="none" id="svgRearCaliper" />
+                        </g>
+
+                        <!-- Front Wheel Rim Outer -->
+                        <circle cx="380" cy="280" r="42" fill="#131722" stroke="#2a3045" stroke-width="4" />
+                        <!-- Rims Group - Modifiable by JS -->
+                        <g id="svgFrontRim" stroke="#94a3b8" stroke-width="4">
+                            <!-- Spokes (Sport mode default) -->
+                            <line x1="380" y1="238" x2="380" y2="322" />
+                            <line x1="338" y1="280" x2="422" y2="280" />
+                            <line x1="350" y1="250" x2="410" y2="310" />
+                            <line x1="350" y1="310" x2="410" y2="250" />
+                            <!-- Wheel Center Cap -->
+                            <circle cx="380" cy="280" r="10" fill="#0a0c10" stroke="#94a3b8" stroke-width="2" />
+                            <!-- Brembo Brake Caliper -->
+                            <path d="M348,260 Q358,248 372,254" stroke="#ff2d55" stroke-width="6" fill="none" id="svgFrontCaliper" />
+                        </g>
+                    </svg>
+
+                    <!-- Overlay Specs HUD -->
+                    <div class="showroom-hud">
+                        <div class="hud-item">
+                            <span class="hud-label">Drivetrain Output</span>
+                            <span class="hud-val" id="hudHorsepower">830 HP</span>
+                        </div>
+                        <div class="hud-item">
+                            <span class="hud-label">0 - 60 mph</span>
+                            <span class="hud-val" id="hudAccel">2.4s</span>
+                        </div>
+                        <div class="hud-item">
+                            <span class="hud-label">V-Max Speed</span>
+                            <span class="hud-val" id="hudVmax">218 MPH</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Configurator Menu -->
+                <div class="showroom-menu">
+                    <h3>Vehicle Configurator</h3>
+                    <p class="config-selected-model">CURRENT BASE: <strong id="customModelName">Porsche 911 GT3 RS</strong></p>
+                    
+                    <div class="config-section">
+                        <h4>1. Select Base Model</h4>
+                        <div class="config-model-picker">
+                            <button class="config-model-btn active" data-model="porsche">Porsche 911</button>
+                            <button class="config-model-btn" data-model="tesla">Tesla Roadster</button>
+                            <button class="config-model-btn" data-model="audi">Audi R8 V10</button>
+                        </div>
+                    </div>
+
+                    <div class="config-section">
+                        <h4>2. Liquid Paint Finish</h4>
+                        <div class="color-options-grid">
+                            <button class="color-swatch active" data-color="#ff2d55" style="background: linear-gradient(135deg, #ff2d55, #c9183b);" title="Liquid Red"></button>
+                            <button class="color-swatch" data-color="#00f2fe" style="background: linear-gradient(135deg, #00f2fe, #00b4db);" title="Cyber Cyan"></button>
+                            <button class="color-swatch" data-color="#9d4edd" style="background: linear-gradient(135deg, #9d4edd, #5a189a);" title="Midnight Purple"></button>
+                            <button class="color-swatch" data-color="#39ff14" style="background: linear-gradient(135deg, #39ff14, #00a82d);" title="Acid Green"></button>
+                            <button class="color-swatch" data-color="#12151c" style="background: linear-gradient(135deg, #2b303d, #090a0d);" title="Matte Black"></button>
+                            <button class="color-swatch" data-color="#ffffff" style="background: linear-gradient(135deg, #ffffff, #d1d5db);" title="Ghost White"></button>
+                        </div>
+                    </div>
+
+                    <div class="config-section">
+                        <h4>3. Carbon Alloy Rims</h4>
+                        <div class="rims-options-grid">
+                            <button class="rims-btn active" data-rim="sport"><i class="fa-solid fa-sun"></i> V-Spoke Sport</button>
+                            <button class="rims-btn" data-rim="aero"><i class="fa-solid fa-certificate"></i> Carbon Aero</button>
+                            <button class="rims-btn" data-rim="retro"><i class="fa-solid fa-snowflake"></i> Retro Dish</button>
+                        </div>
+                    </div>
+
+                    <div class="config-section">
+                        <h4>4. Brembo Brake Caliper Color</h4>
+                        <div class="caliper-options-grid">
+                            <button class="caliper-btn active" data-color="#ff2d55" style="background-color: #ff2d55;" title="Red Calipers"></button>
+                            <button class="caliper-btn" data-color="#ffb703" style="background-color: #ffb703;" title="Yellow Calipers"></button>
+                            <button class="caliper-btn" data-color="#00f2fe" style="background-color: #00f2fe;" title="Blue Calipers"></button>
+                            <button class="caliper-btn" data-color="#12151c" style="background-color: #12151c; border: 1px solid var(--border-color);" title="Black Calipers"></button>
+                        </div>
+                    </div>
+
+                    <div class="config-section">
+                        <h4>5. Ambient Underglow</h4>
+                        <div class="toggle-glow-wrapper">
+                            <span>Activate Underglow Neon Lights</span>
+                            <label class="switch-glow">
+                                <input type="checkbox" id="toggleUnderglow" checked>
+                                <span class="slider-glow rounded-glow"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary btn-block btn-glow" id="customBookBtn">
+                        <i class="fa-solid fa-key"></i> Lock Spec & Book
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services / Why Choose Us Section -->
+    <section class="services-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag"><i class="fa-solid fa-circle-check"></i> TRUST SYSTEM</div>
+                <h2 class="section-title">Engineered For <span class="gradient-text">Scale & Safety</span></h2>
+                <p class="section-desc">Unlock instant premium car logistics powered by decentralized telemetry, smart insurance, and 24/7 delivery.</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card glass-panel">
+                    <div class="service-icon red-glow"><i class="fa-solid fa-code-commit"></i></div>
+                    <h3 class="service-title">Telemetry Smart Contracts</h3>
+                    <p class="service-text">No paperwork. Complete terms are verified via blockchain node consensus in under 2 minutes.</p>
+                </div>
+
+                <div class="service-card glass-panel">
+                    <div class="service-icon magenta-glow"><i class="fa-solid fa-truck-fast"></i></div>
+                    <h3 class="service-title">Automated Hangar Delivery</h3>
+                    <p class="service-text">Cars are transported directly to your location with integrated digital ignition keys active on your phone.</p>
+                </div>
+
+                <div class="service-card glass-panel">
+                    <div class="service-icon cyan-glow"><i class="fa-solid fa-shield-halved"></i></div>
+                    <h3 class="service-title">All-Inclusive Coverage</h3>
+                    <p class="service-text">Every booking is integrated with modern liability coverages, road assist tracking, and charging fees.</p>
+                </div>
+
+                <div class="service-card glass-panel">
+                    <div class="service-icon yellow-glow"><i class="fa-solid fa-globe"></i></div>
+                    <h3 class="service-title">Global Rental Hubs</h3>
+                    <p class="service-text">Pick up and return at any of our flagship centers in Miami, LA, New York, or Munich.</p>
+                </div>
+
+                <div class="service-card glass-panel">
+                    <div class="service-icon purple-glow"><i class="fa-solid fa-coins"></i></div>
+                    <h3 class="service-title">Crypto Drivetrain Payments</h3>
+                    <p class="service-text">Pay securely using Bitcoin, Ethereum, Solana, or traditional banking gateways.</p>
+                </div>
+
+                <div class="service-card glass-panel">
+                    <div class="service-icon green-glow"><i class="fa-solid fa-headset"></i></div>
+                    <h3 class="service-title">24/7 Race Engineering Support</h3>
+                    <p class="service-text">Direct audio lines to professional mechanics and technicians if you require track setup support.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Virtual Simulator Test Drive (Gamepad Widget) -->
+    <section class="simulator-section" id="simulator">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag"><i class="fa-solid fa-gamepad"></i> VIRTUAL TEST BENCH</div>
+                <h2 class="section-title">Vibe Check: <span class="gradient-text">Simulated Drive</span></h2>
+                <p class="section-desc">Test engine load, throttle profiles, and gearing mechanics directly from your browser console.</p>
+            </div>
+
+            <div class="simulator-console glass-panel">
+                <!-- Telemetry Dashboard Screens -->
+                <div class="sim-dashboard">
+                    <div class="hud-banner">
+                        <span>SYSTEM: ONLINE</span>
+                        <span id="hudSimCar">911 GT3 RS SIM</span>
+                        <span class="pulse-indicator">● LIVE TELEMETRY</span>
+                    </div>
+
+                    <div class="sim-gauges">
+                        <!-- Digital Speedometer -->
+                        <div class="radial-gauge-container">
+                            <svg class="radial-svg" viewBox="0 0 100 100">
+                                <circle class="radial-bg" cx="50" cy="50" r="40" />
+                                <circle class="radial-fill" id="speedGaugeFill" cx="50" cy="50" r="40" stroke-dasharray="251" stroke-dashoffset="251" />
+                            </svg>
+                            <div class="radial-gauge-text">
+                                <span class="sim-num" id="simSpeed">0</span>
+                                <span class="sim-unit">MPH</span>
+                            </div>
+                        </div>
+
+                        <!-- Digital RPM Gauge -->
+                        <div class="radial-gauge-container">
+                            <svg class="radial-svg" viewBox="0 0 100 100">
+                                <circle class="radial-bg" cx="50" cy="50" r="40" />
+                                <circle class="radial-fill rpm-fill" id="rpmGaugeFill" cx="50" cy="50" r="40" stroke-dasharray="251" stroke-dashoffset="251" />
+                            </svg>
+                            <div class="radial-gauge-text">
+                                <span class="sim-num" id="simRpm">800</span>
+                                <span class="sim-unit">RPM</span>
+                            </div>
+                        </div>
+
+                        <!-- Telemetry Digital Cards -->
+                        <div class="sim-metrics-panel">
+                            <div class="metric-hud-card">
+                                <span class="metric-lbl">ACTIVE GEAR</span>
+                                <span class="metric-val text-accent" id="simGear">P</span>
+                            </div>
+                            <div class="metric-hud-card">
+                                <span class="metric-lbl">COOLANT TEMP</span>
+                                <span class="metric-val" id="simTemp">90°C</span>
+                            </div>
+                            <div class="metric-hud-card">
+                                <span class="metric-lbl">THROTTLE LOAD</span>
+                                <span class="metric-val" id="simThrottle">0%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Telemetry Logs output terminal -->
+                    <div class="sim-terminal">
+                        <div class="terminal-header">
+                            <span><i class="fa-solid fa-terminal"></i> Telemetry Logs</span>
+                            <span class="terminal-dots">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </span>
+                        </div>
+                        <div class="terminal-body" id="simLogs">
+                            <div>[SYSTEM] Simulator telemetry suite ready. Click Engine Start to ignite.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Simulation Controls (Gamepad Widget) -->
+                <div class="sim-gamepad-controls">
+                    <h3>Driver Deck</h3>
+                    <p class="sim-instructions">Toggle simulation, hold gas pedal to accelerate, shift gears to climb speeds.</p>
+                    
+                    <!-- Engine Button -->
+                    <button class="engine-btn" id="simEngineBtn">
+                        <i class="fa-solid fa-power-off"></i>
+                        <span>ENGINE START</span>
+                    </button>
+
+                    <!-- Gearing Switches -->
+                    <div class="gearing-row">
+                        <button class="gear-shift-btn" id="simShiftDown"><i class="fa-solid fa-minus"></i> Downshift</button>
+                        <button class="gear-shift-btn" id="simShiftUp"><i class="fa-solid fa-plus"></i> Upshift</button>
+                    </div>
+
+                    <!-- Pedals Layout -->
+                    <div class="pedals-row">
+                        <div class="pedal-wrapper">
+                            <label>BRAKE</label>
+                            <button class="pedal-btn brake-pedal" id="simBrakeBtn">BRAKE</button>
+                        </div>
+                        <div class="pedal-wrapper">
+                            <label>THROTTLE</label>
+                            <button class="pedal-btn gas-pedal" id="simGasBtn">GAS</button>
+                        </div>
+                    </div>
+
+                    <!-- Gamepad Visual Element -->
+                    <div class="gamepad-visual">
+                        <div class="gamepad-body">
+                            <!-- D-Pad -->
+                            <div class="dpad">
+                                <div class="dpad-btn up" id="gp-up"></div>
+                                <div class="dpad-btn left" id="gp-left"></div>
+                                <div class="dpad-btn right" id="gp-right"></div>
+                                <div class="dpad-btn down" id="gp-down"></div>
+                            </div>
+                            <!-- Sticks -->
+                            <div class="analog-stick left-stick"></div>
+                            <div class="analog-stick right-stick"></div>
+                            <!-- Face Buttons -->
+                            <div class="action-buttons">
+                                <div class="gp-action y-btn" id="gp-y">Y</div>
+                                <div class="gp-action x-btn" id="gp-x">X</div>
+                                <div class="gp-action b-btn" id="gp-b">B</div>
+                                <div class="gp-action a-btn" id="gp-a">A</div>
+                            </div>
+                        </div>
+                        <div class="gamepad-title"><i class="fa-solid fa-gamepad"></i> VELOCITY CONTROLLER</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mobile App Promo Section -->
+    <section class="app-section" id="app">
+        <div class="container">
+            <div class="app-layout">
+                <!-- Left: Phone Simulator Screen mockup -->
+                <div class="phone-mockup">
+                    <div class="phone-screen">
+                        <div class="phone-status-bar">
+                            <span>9:41</span>
+                            <div class="status-icons">
+                                <i class="fa-solid fa-wifi"></i>
+                                <i class="fa-solid fa-battery-full"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="phone-app-header">
+                            <div class="user-avatar-small"><i class="fa-solid fa-user-ninja"></i></div>
+                            <div>
+                                <span class="welcome-text">Active Booking</span>
+                                <h4 class="app-car-name">PORSCHE 911 GT3 RS</h4>
+                            </div>
+                            <span class="active-badge">ACTIVE</span>
+                        </div>
+
+                        <div class="phone-app-map">
+                            <!-- Simulated map mockup -->
+                            <div class="simulated-map">
+                                <div class="car-map-dot"><i class="fa-solid fa-location-arrow"></i></div>
+                                <span class="map-eta">ETA: 4 Mins</span>
+                            </div>
+                        </div>
+
+                        <div class="phone-telemetry">
+                            <div class="telemetry-row">
+                                <span><i class="fa-solid fa-bolt text-accent"></i> CHARGE</span>
+                                <span>88% (320 mi)</span>
+                            </div>
+                            <div class="telemetry-row">
+                                <span><i class="fa-solid fa-location-dot"></i> LOCATION</span>
+                                <span>Miami Hangar #2</span>
+                            </div>
+                            <div class="telemetry-row">
+                                <span><i class="fa-solid fa-key"></i> SMART KEY</span>
+                                <span class="text-accent">LOCK / UNLOCK ACTIVE</span>
+                            </div>
+                        </div>
+
+                        <!-- Phone Actions -->
+                        <div class="phone-btn-row">
+                            <button class="app-btn-action active"><i class="fa-solid fa-unlock"></i> Unlock Door</button>
+                            <button class="app-btn-action"><i class="fa-solid fa-snowflake"></i> Pre-Cool</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Mobile App Description -->
+                <div class="app-content">
+                    <span class="badge badge-accent"><i class="fa-solid fa-mobile-screen"></i> MOBILE ECOSYSTEM</span>
+                    <h2>Drivetrain Management inside your pocket</h2>
+                    <p>Track delivery, unlock doors, adjust climate, and review live engine load analytics from your smartphone. Control your entire rental experience on the go.</p>
+                    
+                    <ul class="showcase-list">
+                        <li><i class="fa-solid fa-circle-check text-accent"></i> Real-time GPS transporter maps and ETAs</li>
+                        <li><i class="fa-solid fa-circle-check text-accent"></i> Keyless ignition and engine warm-up triggers</li>
+                        <li><i class="fa-solid fa-circle-check text-accent"></i> Over-the-air performance mode configurations</li>
+                        <li><i class="fa-solid fa-circle-check text-accent"></i> Direct contact to local hub managers</li>
+                    </ul>
+
+                    <div class="app-download-buttons">
+                        <a href="#" class="btn btn-secondary"><i class="fa-brands fa-apple"></i> App Store</a>
+                        <a href="#" class="btn btn-secondary"><i class="fa-brands fa-google-play"></i> Google Play</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing-section" id="pricing">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag"><i class="fa-solid fa-tags"></i> RENTAL MEMBERSHIP</div>
+                <h2 class="section-title">Flexible & <span class="gradient-text">Transparent</span> Tier Plans</h2>
+                <p class="section-desc">Choose the right tier for your lifestyle. No contract obligations, toggle or cancel anytime.</p>
+            </div>
+
+            <div class="pricing-grid">
+                <!-- Standard Pricing Plan -->
+                <div class="pricing-card glass-panel">
+                    <div class="pricing-header">
+                        <h3>Daily Rental</h3>
+                        <p class="plan-subtitle">Perfect for weekend getaways and direct commutes.</p>
+                        <div class="price">
+                            <span class="currency">$</span>
+                            <span class="amount">189</span>
+                            <span class="period">/ day start</span>
+                        </div>
+                    </div>
+
+                    <ul class="pricing-features">
+                        <li><i class="fa-solid fa-check text-accent"></i> Standard Insurance Liability Pack</li>
+                        <li><i class="fa-solid fa-check text-accent"></i> 150 Daily Miles included</li>
+                        <li><i class="fa-solid fa-check text-accent"></i> Choice of premium Sedans & standard SUVs</li>
+                        <li><i class="fa-solid fa-check text-accent"></i> 24/7 Roadside Assistance access</li>
+                        <li class="disabled"><i class="fa-solid fa-xmark"></i> Dedicated Track-Day track modes</li>
+                        <li class="disabled"><i class="fa-solid fa-xmark"></i> Direct custom paint modifications</li>
+                    </ul>
+
+                    <a href="#fleet" class="btn btn-outline btn-block">Rent Daily</a>
+                </div>
+
+                <!-- Velocity Club (Featured) -->
+                <div class="pricing-card glass-panel featured">
+                    <div class="popular-ribbon">BEST VALUE</div>
+                    <div class="pricing-header">
+                        <h3>Velocity Club</h3>
+                        <p class="plan-subtitle">Unlimited access to the ultimate garage of supercars.</p>
+                        <div class="price">
+                            <span class="currency">$</span>
+                            <span class="amount">699</span>
+                            <span class="period">/ month license</span>
+                        </div>
+                    </div>
+
+                    <ul class="pricing-features">
+                        <li><i class="fa-solid fa-check text-accent"></i> <strong>Unlimited</strong> swaps between models</li>
+                        <li><i class="fa-solid fa-check text-accent"></i> <strong>Full Access</strong> to GT & Performance EV fleets</li>
+                        <li><i class="fa-solid fa-check text-accent"></i> Comprehensive Platinum Coverages</li>
+                        <li><i class="fa-solid fa-check text-accent"></i> Free hangar delivery within city hubs</li>
+                        <li><i class="fa-solid fa-check text-accent"></i> Smart Keyless Mobile active licenses</li>
+                        <li><i class="fa-solid fa-check text-accent"></i> Custom paint configuration rights</li>
+                    </ul>
+
+                    <button class="btn btn-primary btn-glow btn-block select-plan-btn" data-plan="Velocity Club Membership" data-price="699">Select Club Plan</button>
+                </div>
+
+                <!-- Track Experience Custom -->
+                <div class="pricing-card glass-panel">
+                    <div class="pricing-header">
+                        <h3>Track Day Pass</h3>
+                        <p class="plan-subtitle">For performance testing on closed racing circuits.</p>
+                        <div class="price">
+                            <span class="currency">$</span>
+                            <span class="amount">1,200</span>
+                            <span class="period">/ track event</span>
+                        </div>
+                    </div>
+
+                    <ul class="pricing-features">
+                        <li><i class="fa-solid fa-check text-accent"></i> Full track-safe telemetry packages</li>
+                        <li><i class="fa-solid fa-check text-accent"></i> Race Engineer trackside support</li>
+                        <li><i class="fa-solid fa-check text-accent"></i> High-performance tires & brake checks</li>
+                        <li><i class="fa-solid fa-check text-accent"></i> Full coverage sports liability waivers</li>
+                        <li><i class="fa-solid fa-check text-accent"></i> Customized paint/rim configurations</li>
+                        <li><i class="fa-solid fa-check text-accent"></i> High speed 4K dashboard videos</li>
+                    </ul>
+
+                    <button class="btn btn-outline btn-block select-plan-btn" data-plan="Track Day Pass" data-price="1200">Select Track Pass</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section" id="faq">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag"><i class="fa-solid fa-circle-question"></i> DRIVER DECK FAQ</div>
+                <h2 class="section-title">Got <span class="gradient-text">Questions?</span> We Have Answers.</h2>
+            </div>
+
+            <div class="faq-wrapper">
+                <div class="faq-item glass-panel active">
+                    <div class="faq-question">
+                        <span>How does the virtual car customizer sync with real rentals?</span>
+                        <i class="fa-solid fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>When you customize a car profile and press "Lock Spec & Book", our local hub receives your exact aesthetics config. If wrap finishes are requested, we prep the car using custom metallic vinyl details before your scheduled delivery slot.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item glass-panel">
+                    <div class="faq-question">
+                        <span>What credentials do I need to book a vehicle?</span>
+                        <i class="fa-solid fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>You need a valid driver's license (international licenses are accepted at all locations), clean history record, and a secure payment authorization (either credit card holds or equivalent cryptocurrency deposits).</p>
+                    </div>
+                </div>
+
+                <div class="faq-item glass-panel">
+                    <div class="faq-question">
+                        <span>How does keyless phone unlocking work?</span>
+                        <i class="fa-solid fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Our fleet is equipped with active secure IoT transceivers. When your booking slot activates, our mobile app uses secure Bluetooth certificates to authenticate with the car. Tap "Unlock" in the app to toggle locks and ignition.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item glass-panel">
+                    <div class="faq-question">
+                        <span>Are there mileage restrictions on rentals?</span>
+                        <i class="fa-solid fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Daily Rental bookings include 150 miles per day. Overages are billed at $0.75 per mile. Velocity Club members and Track Pass packages receive unlimited mileages within the specified hubs.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col brand-col">
+                    <a href="#" class="logo">
+                        <div class="logo-icon"><i class="fa-solid fa-gauge-high"></i></div>
+                        <span class="logo-text">VELOCITY<span class="logo-highlight">.</span></span>
+                    </a>
+                    <p class="footer-text">The premium automotive hangar marketplace for modern high-performance sports cars, luxury electric grids, and customized telemetry drives.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                        <a href="#" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Fleet Hubs</h4>
+                    <ul>
+                        <li><a href="#fleet">Los Angeles West</a></li>
+                        <li><a href="#fleet">Miami Marina Hangar</a></li>
+                        <li><a href="#fleet">New York Airport Hub</a></li>
+                        <li><a href="#fleet">Munich Circuit Center</a></li>
+                        <li><a href="#fleet">Track Day Circuits</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Ecosystem</h4>
+                    <ul>
+                        <li><a href="#customizer">Customizer Showroom</a></li>
+                        <li><a href="#simulator">Telemetry Simulator</a></li>
+                        <li><a href="#app">Mobile Application</a></li>
+                        <li><a href="#pricing">Membership Plans</a></li>
+                        <li><a href="#faq">Roadside Help Center</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col newsletter-col">
+                    <h4>Stay Updated</h4>
+                    <p>Subscribe to receive weekly fleet drops, custom wrap additions, and track event invitations.</p>
+                    <form id="newsletterForm" class="newsletter-form">
+                        <input type="email" placeholder="Enter your email" required aria-label="Email address">
+                        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 VELOCITY AUTOMOTIVE LOGISTICS INC. All rights reserved.</p>
+                <div class="bottom-links">
+                    <a href="#">Privacy Agreement</a>
+                    <a href="#">Terms of Lease</a>
+                    <a href="#">Insurance Disclosures</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Booking Drawer Sidebar -->
+    <div class="cart-drawer-overlay" id="cartOverlay"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="drawer-header">
+            <h3><i class="fa-solid fa-key"></i> Booking Hangar (<span id="drawerCartCount">0</span>)</h3>
+            <button class="close-drawer-btn" id="closeCartBtn" aria-label="Close booking hangar"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="drawer-body" id="cartItemsList">
+            <!-- Dynamically generated list -->
+        </div>
+        <div class="drawer-footer">
+            <div class="promo-box">
+                <input type="text" id="promoInput" placeholder="Discount Code (e.g. DRIVE15)">
+                <button class="btn btn-sm btn-outline" id="applyPromoBtn">Apply</button>
+            </div>
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>Base Rental:</span>
+                    <span id="cartSubtotal">$0.00</span>
+                </div>
+                <div class="summary-row discount-row" id="discountRow" hidden>
+                    <span>Promo Discount (15%):</span>
+                    <span id="cartDiscount" class="text-accent">-$0.00</span>
+                </div>
+                <div class="summary-row total-row">
+                    <span>Final Amount:</span>
+                    <span id="cartTotal">$0.00</span>
+                </div>
+            </div>
+            <button class="btn btn-primary btn-block btn-lg btn-glow" id="checkoutBtn">Confirm Active Booking</button>
+        </div>
+    </div>
+
+    <!-- Details/Preview Popup Modal -->
+    <div class="modal-overlay" id="productModalOverlay"></div>
+    <div class="product-modal glass-panel" id="productModal">
+        <button class="close-modal-btn" id="closeModalBtn" aria-label="Close details"><i class="fa-solid fa-xmark"></i></button>
+        <div class="modal-body" id="modalContent">
+            <!-- Dynamic modal content -->
+        </div>
+    </div>
+
+    <!-- Search Overlay Box -->
+    <div class="search-overlay-container" id="searchOverlay">
+        <button class="close-search-btn" id="closeSearchBtn"><i class="fa-solid fa-xmark"></i></button>
+        <div class="search-overlay-content">
+            <h2>Find Your Performance Drivetrain</h2>
+            <div class="overlay-search-input">
+                <input type="text" id="overlaySearchInput" placeholder="Type sports model, specs (e.g., 'EV', '800 HP')..." aria-label="Search hangar">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+            <div class="search-suggestions">
+                <span>Trending:</span>
+                <a href="#" class="suggest-tag">Porsche 911</a>
+                <a href="#" class="suggest-tag">Tesla Roadster</a>
+                <a href="#" class="suggest-tag">Audi R8</a>
+                <a href="#" class="suggest-tag">EV</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Status Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Main Logic Script -->
+    <script src="app.js"></script>
+</body>
+</html>
